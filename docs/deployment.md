@@ -32,19 +32,19 @@
 kubectl apply -k k8s/overlays/production
 
 # Verify deployment
-kubectl get pods -n rickchat -w
-kubectl get svc -n rickchat
+kubectl get pods -n comeback.ai -w
+kubectl get svc -n comeback.ai
 
 # Access the API
-kubectl port-forward -n rickchat svc/api-gateway 8080:80
+kubectl port-forward -n comeback.ai svc/api-gateway 8080:80
 ```
 
 ### Scaling
 
 ```bash
 # Scale specific services
-kubectl scale deployment -n rickchat chat-service --replicas=5
-kubectl scale deployment -n rickchat ai-gateway --replicas=3
+kubectl scale deployment -n comeback.ai chat-service --replicas=5
+kubectl scale deployment -n comeback.ai ai-gateway --replicas=3
 ```
 
 ## Google Cloud Run

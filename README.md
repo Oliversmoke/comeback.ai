@@ -1,4 +1,4 @@
-# RickChat — AI Operating System
+# comeback.ai — AI Operating System
 
 AI-powered social productivity platform combining chat, goals, tasks, AI coaching, and real-time collaboration.
 
@@ -194,8 +194,8 @@ AI_PROVIDER=gemini       # Google Gemini
 ### Kubernetes
 ```bash
 # Build and push images (replace with your registry)
-docker build -t gcr.io/rickchat/client:latest client/
-docker push gcr.io/rickchat/client:latest
+docker build -t gcr.io/comeback.ai/client:latest client/
+docker push gcr.io/comeback.ai/client:latest
 
 # Deploy everything
 kubectl apply -k k8s/overlays/production

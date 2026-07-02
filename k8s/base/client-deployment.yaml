@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: client
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -15,14 +15,14 @@ spec:
     spec:
       containers:
         - name: client
-          image: gcr.io/rickchat/client:latest
+          image: gcr.io/comeback.ai/client:latest
           ports:
             - containerPort: 3000
           env:
             - name: NEXT_PUBLIC_API_URL
-              value: "https://api.rickchat.app"
+              value: "https://api.comeback.ai"
             - name: NEXT_PUBLIC_SOCKET_URL
-              value: "https://api.rickchat.app"
+              value: "https://api.comeback.ai"
             - name: NODE_ENV
               value: "production"
           resources:
@@ -49,7 +49,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: client
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: client

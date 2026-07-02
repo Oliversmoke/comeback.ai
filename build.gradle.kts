@@ -5,5 +5,5 @@ plugins {
     alias(libs.plugins.shadow) apply false
 }
 
-group = "com.rickchat"
+group = "com.comeback.ai"
 version = "1.0.0"

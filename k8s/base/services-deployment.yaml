@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: auth-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -15,14 +15,14 @@ spec:
     spec:
       containers:
         - name: auth-service
-          image: gcr.io/rickchat/auth-service:latest
+          image: gcr.io/comeback.ai/auth-service:latest
           ports:
             - containerPort: 8081
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -35,7 +35,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: auth-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: auth-service
@@ -47,7 +47,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: user-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -60,14 +60,14 @@ spec:
     spec:
       containers:
         - name: user-service
-          image: gcr.io/rickchat/user-service:latest
+          image: gcr.io/comeback.ai/user-service:latest
           ports:
             - containerPort: 8082
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -80,7 +80,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: user-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: user-service
@@ -92,7 +92,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: chat-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -105,14 +105,14 @@ spec:
     spec:
       containers:
         - name: chat-service
-          image: gcr.io/rickchat/chat-service:latest
+          image: gcr.io/comeback.ai/chat-service:latest
           ports:
             - containerPort: 8083
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -125,7 +125,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: chat-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: chat-service
@@ -137,7 +137,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: ai-gateway
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -150,14 +150,14 @@ spec:
     spec:
       containers:
         - name: ai-gateway
-          image: gcr.io/rickchat/ai-gateway:latest
+          image: gcr.io/comeback.ai/ai-gateway:latest
           ports:
             - containerPort: 8084
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -170,7 +170,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: ai-gateway
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: ai-gateway
@@ -182,7 +182,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: memory-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -195,14 +195,14 @@ spec:
     spec:
       containers:
         - name: memory-service
-          image: gcr.io/rickchat/memory-service:latest
+          image: gcr.io/comeback.ai/memory-service:latest
           ports:
             - containerPort: 8085
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -215,7 +215,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: memory-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: memory-service
@@ -227,7 +227,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: marketplace-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -240,14 +240,14 @@ spec:
     spec:
       containers:
         - name: marketplace-service
-          image: gcr.io/rickchat/marketplace-service:latest
+          image: gcr.io/comeback.ai/marketplace-service:latest
           ports:
             - containerPort: 8086
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -260,7 +260,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: marketplace-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: marketplace-service
@@ -272,7 +272,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: learning-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -285,14 +285,14 @@ spec:
     spec:
       containers:
         - name: learning-service
-          image: gcr.io/rickchat/learning-service:latest
+          image: gcr.io/comeback.ai/learning-service:latest
           ports:
             - containerPort: 8087
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -305,7 +305,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: learning-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: learning-service
@@ -317,7 +317,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: translation-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -330,14 +330,14 @@ spec:
     spec:
       containers:
         - name: translation-service
-          image: gcr.io/rickchat/translation-service:latest
+          image: gcr.io/comeback.ai/translation-service:latest
           ports:
             - containerPort: 8088
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -350,7 +350,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: translation-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: translation-service
@@ -362,7 +362,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: accessibility-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -375,14 +375,14 @@ spec:
     spec:
       containers:
         - name: accessibility-service
-          image: gcr.io/rickchat/accessibility-service:latest
+          image: gcr.io/comeback.ai/accessibility-service:latest
           ports:
             - containerPort: 8089
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -395,7 +395,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: accessibility-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: accessibility-service
@@ -407,7 +407,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: camera-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -420,14 +420,14 @@ spec:
     spec:
       containers:
         - name: camera-service
-          image: gcr.io/rickchat/camera-service:latest
+          image: gcr.io/comeback.ai/camera-service:latest
           ports:
             - containerPort: 8090
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -440,7 +440,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: camera-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: camera-service
@@ -452,7 +452,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: voice-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -465,14 +465,14 @@ spec:
     spec:
       containers:
         - name: voice-service
-          image: gcr.io/rickchat/voice-service:latest
+          image: gcr.io/comeback.ai/voice-service:latest
           ports:
             - containerPort: 8091
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -485,7 +485,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: voice-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: voice-service
@@ -497,7 +497,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: notification-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -510,14 +510,14 @@ spec:
     spec:
       containers:
         - name: notification-service
-          image: gcr.io/rickchat/notification-service:latest
+          image: gcr.io/comeback.ai/notification-service:latest
           ports:
             - containerPort: 8092
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -530,7 +530,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: notification-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: notification-service
@@ -542,7 +542,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: payment-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -555,14 +555,14 @@ spec:
     spec:
       containers:
         - name: payment-service
-          image: gcr.io/rickchat/payment-service:latest
+          image: gcr.io/comeback.ai/payment-service:latest
           ports:
             - containerPort: 8093
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -575,7 +575,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: payment-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: payment-service
@@ -587,7 +587,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: subscription-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -600,14 +600,14 @@ spec:
     spec:
       containers:
         - name: subscription-service
-          image: gcr.io/rickchat/subscription-service:latest
+          image: gcr.io/comeback.ai/subscription-service:latest
           ports:
             - containerPort: 8094
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -620,7 +620,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: subscription-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: subscription-service
@@ -632,7 +632,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: file-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -645,14 +645,14 @@ spec:
     spec:
       containers:
         - name: file-service
-          image: gcr.io/rickchat/file-service:latest
+          image: gcr.io/comeback.ai/file-service:latest
           ports:
             - containerPort: 8095
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -665,7 +665,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: file-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: file-service
@@ -677,7 +677,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: analytics-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -690,14 +690,14 @@ spec:
     spec:
       containers:
         - name: analytics-service
-          image: gcr.io/rickchat/analytics-service:latest
+          image: gcr.io/comeback.ai/analytics-service:latest
           ports:
             - containerPort: 8096
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -710,7 +710,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: analytics-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: analytics-service
@@ -722,7 +722,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: admin-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   replicas: 2
   selector:
@@ -735,14 +735,14 @@ spec:
     spec:
       containers:
         - name: admin-service
-          image: gcr.io/rickchat/admin-service:latest
+          image: gcr.io/comeback.ai/admin-service:latest
           ports:
             - containerPort: 8097
           envFrom:
             - configMapRef:
-                name: rickchat-config
+                name: comeback.ai-config
             - secretRef:
-                name: rickchat-secrets
+                name: comeback.ai-secrets
           resources:
             requests:
               cpu: "250m"
@@ -755,7 +755,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: admin-service
-  namespace: rickchat
+  namespace: comeback.ai
 spec:
   selector:
     service: admin-service

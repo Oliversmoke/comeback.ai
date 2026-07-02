@@ -8,8 +8,8 @@ RUN npm ci
 
 FROM base AS builder
 WORKDIR /app
-ARG NEXT_PUBLIC_API_URL=https://api.rickchat.app
-ARG NEXT_PUBLIC_SOCKET_URL=https://api.rickchat.app
+ARG NEXT_PUBLIC_API_URL=https://api.comeback.ai
+ARG NEXT_PUBLIC_SOCKET_URL=https://api.comeback.ai
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_SOCKET_URL=$NEXT_PUBLIC_SOCKET_URL
 ENV NEXT_STANDALONE=true

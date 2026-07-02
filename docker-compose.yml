@@ -4,9 +4,9 @@ x-common: &common
   environment: &common-env
     ENVIRONMENT: development
     DEBUG: "true"
-    DATABASE_URL: jdbc:postgresql://postgres:5432/rickchat
-    DATABASE_USER: rickchat
-    DATABASE_PASSWORD: rickchat
+    DATABASE_URL: jdbc:postgresql://postgres:5432/comeback.ai
+    DATABASE_USER: comeback.ai
+    DATABASE_PASSWORD: comeback.ai
     REDIS_HOST: redis
     REDIS_PORT: 6379
     QDRANT_HOST: qdrant
@@ -15,9 +15,9 @@ x-common: &common
     OPENAI_API_KEY: ${OPENAI_API_KEY:-}
     GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-    FIREBASE_PROJECT_ID: rickchat-dev
-    GOOGLE_CLOUD_PROJECT: rickchat-dev
-    STORAGE_BUCKET: rickchat-files-dev
+    FIREBASE_PROJECT_ID: comeback.ai-dev
+    GOOGLE_CLOUD_PROJECT: comeback.ai-dev
+    STORAGE_BUCKET: comeback.ai-files-dev
     QUEUE_TYPE: in_memory
   depends_on:
     postgres:
@@ -25,16 +25,16 @@ x-common: &common
     redis:
       condition: service_started
   networks:
-    - rickchat-net
+    - comeback.ai-net
 
 services:
   # Core Infrastructure
   postgres:
     image: pgvector/pgvector:pg17
     environment:
-      POSTGRES_DB: rickchat
-      POSTGRES_USER: rickchat
-      POSTGRES_PASSWORD: rickchat
+      POSTGRES_DB: comeback.ai
+      POSTGRES_USER: comeback.ai
+      POSTGRES_PASSWORD: comeback.ai
     ports:
       - "5432:5432"
     volumes:
@@ -49,12 +49,12 @@ Settings
 ￼
 ￼
 :
-      test: ["CMD-SHELL", "pg_isready -U rickchat"]
+      test: ["CMD-SHELL", "pg_isready -U comeback.ai"]
       interval: 5s
       timeout: 5s
       retries: 5
     networks:
-      - rickchat-net
+      - comeback.ai-net
 
   redis:
     image: redis:7-alpine
@@ -64,7 +64,7 @@ Settings
       - redisdata:/data
     command: redis-server --appendonly yes
     networks:
-      - rickchat-net
+      - comeback.ai-net
 
   qdrant:
     image: qdrant/qdrant:latest
@@ -74,7 +74,7 @@ Settings
     volumes:
       - qdrantdata:/qdrant/storage
     networks:
-      - rickchat-net
+      - comeback.ai-net
 
   # API Gateway
   api-gateway:
@@ -279,5 +279,5 @@ volumes:
   qdrantdata:
 
 networks:
-  rickchat-net:
+  comeback.ai-net:
     driver: bridge
