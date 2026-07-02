@@ -9,6 +9,7 @@ resources:
   - qdrant-deployment.yaml
   - api-gateway-deployment.yaml
   - services-deployment.yaml
+  - client-deployment.yaml
   - configmap.yaml
   - secrets.yaml
 

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { LayoutDashboard, Target, ListTodo, Users, MessageSquare, Trophy, Bot, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Target, ListTodo, Users, MessageSquare, Trophy, Bot, Menu, X, Crown } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/authStore';
@@ -19,6 +19,7 @@ const mobileNavItems = [
   { href: '/chat', icon: MessageSquare, label: 'Chat' },
   { href: '/leaderboard', icon: Trophy, label: 'Rank' },
   { href: '/ai-coach', icon: Bot, label: 'AI' },
+  { href: '/pricing', icon: Crown, label: 'Eternal' },
 ];
 
 export default function Navbar() {

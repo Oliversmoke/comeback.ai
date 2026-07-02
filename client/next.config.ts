@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  output: process.env.NEXT_STATIC_EXPORT === 'true' ? 'export' : undefined,
+  output: process.env.NEXT_STATIC_EXPORT === 'true' ? 'export' : process.env.NEXT_STANDALONE === 'true' ? 'standalone' : undefined,
   images: {
     unoptimized: process.env.NEXT_STATIC_EXPORT === 'true',
   },

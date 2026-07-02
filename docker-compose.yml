@@ -39,7 +39,16 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
-    healthcheck:
+    healthcheckGoals
+Tasks
+Groups
+Chat
+Leaderboard
+AI Coach
+Settings
+￼
+￼
+:
       test: ["CMD-SHELL", "pg_isready -U rickchat"]
       interval: 5s
       timeout: 5s

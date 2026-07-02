@@ -4,35 +4,18 @@
 
 ### Prerequisites
 - JDK 21+
-- Docker & Docker Compose
 - Gradle 8.12+
 
 ### Steps
 
 ```bash
-# 1. Start infrastructure
-docker compose up -d postgres redis qdrant
-
-# 2. Run database migrations
+# 1. Run database migrations
 ./gradlew :core:flywayMigrate
 
-# 3. Start development services
+# 2. Start development services
 ./gradlew :auth-service:run
 ./gradlew :user-service:run
 # ... in separate terminals
-```
-
-## Docker Deployment
-
-```bash
-# Build all images
-docker compose build
-
-# Start everything
-docker compose up -d
-
-# View logs
-docker compose logs -f api-gateway
 ```
 
 ## Kubernetes Deployment

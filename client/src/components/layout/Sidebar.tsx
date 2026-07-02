@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
-  LayoutDashboard, Target, Users, ListTodo, Trophy, Bot, MessageSquare, Settings, LogOut,
+  LayoutDashboard, Target, Users, ListTodo, Trophy, Bot, MessageSquare, Settings, LogOut, Crown,
 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { cn, calculateXpProgress } from '@/lib/utils';
@@ -26,6 +26,7 @@ const navItems: NavItem[] = [
   { href: '/chat', label: 'Chat', icon: MessageSquare },
   { href: '/leaderboard', label: 'Leaderboard', icon: Trophy },
   { href: '/ai-coach', label: 'AI Coach', icon: Bot },
+  { href: '/pricing', label: 'Eternal', icon: Crown },
 ];
 
 export default function Sidebar() {
