@@ -66,3 +66,4 @@ export const markAsRead = (messageIds: string[], groupId: string) => {
   socket?.emit('message:read', { messageIds, groupId });
 };
 
+
