@@ -38,7 +38,7 @@ services:
       - key: CLOUDINARY_API_SECRET
         sync: false
       - key: APP_VERSION
-        value: 1.0.0
+        value: 1.1.0
       - key: FRONTEND_URL
         value: https://comeback-ai.vercel.app
       - key: OWNER_EMAIL
