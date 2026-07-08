@@ -69,3 +69,4 @@ comeback.ai is a multi-service backend platform powering an AI Operating System 
 - **Synchronous**: HTTP REST between API Gateway and services
 - **Asynchronous**: PubSub messages for background tasks
 - **Real-time**: WebSocket connections managed by Chat Service
+
