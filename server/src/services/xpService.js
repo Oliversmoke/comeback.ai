@@ -150,3 +150,4 @@ export const getGroupLeaderboard = async (limit = 20) => {
   cache.set(cacheKey, result, 30_000);
   return result;
 };
+
