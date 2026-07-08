@@ -94,3 +94,4 @@ done
 - [ ] Configure custom domain and SSL certificate
 - [ ] Set up CI/CD pipeline (Cloud Build, GitHub Actions)
 - [ ] Configure alerts and notification channels
+
