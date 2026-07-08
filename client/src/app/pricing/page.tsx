@@ -1,13 +1,15 @@
 'use client';
 
-import { useState, useRef, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence, useMotionValue, useTransform, useSpring } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Crown, Zap, Users, Target, Bot, Trophy, BarChart3, Image, Shield, MessageSquare,
-  Star, Check, X, Sparkles, ChevronDown, Flame, Gem, Quote,
-  ArrowRight, Clock, Heart, Moon, Droplets
+  Crown, Zap, Users, Target, Bot, Trophy, Star, Check, X,
+  Sparkles, ChevronDown, Flame, Heart, ArrowRight, Droplets
 } from 'lucide-react';
 import { AnimatedPage, FadeIn } from '@/components/animations/MotionComponents';
+import { AnimatedNumber } from '@/components/pricing/AnimatedNumber';
+import { TiltCard } from '@/components/pricing/TiltCard';
+import { StatCard } from '@/components/pricing/StatCard';
 import Link from 'next/link';
 
 interface Feature {
@@ -93,117 +95,6 @@ const sparklePositions = Array.from({ length: 8 }, (_, i) => ({
   angle: (i / 8) * 360,
   distance: 20 + Math.random() * 20,
 }));
-
-function AnimatedNumber({ value, prefix = '$', suffix = '' }: { value: number; prefix?: string; suffix?: string }) {
-  const [displayed, setDisplayed] = useState(value);
-  const prev = useRef(value);
-
-  useEffect(() => {
-    const start = prev.current;
-    const diff = value - start;
-    if (diff === 0) return;
-    const duration = 800;
-    const startTime = performance.now();
-
-    const tick = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplayed(Math.round(start + diff * eased));
-      if (progress < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-    prev.current = value;
-  }, [value]);
-
-  return <>{prefix}{displayed}{suffix}</>;
-}
-
-function useMousePosition() {
-  const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0.5);
-  const y = useMotionValue(0.5);
-
-  const handleMouse = useCallback((e: React.MouseEvent) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    x.set((e.clientX - rect.left) / rect.width);
-    y.set((e.clientY - rect.top) / rect.height);
-  }, [x, y]);
-
-  return { ref, x, y, handleMouse };
-}
-
-function TiltCard({ children, className }: { children: React.ReactNode; className?: string }) {
-  const { ref, x, y, handleMouse } = useMousePosition();
-  const rotateX = useSpring(useTransform(y, [0, 1], [4, -4]), { stiffness: 200, damping: 30 });
-  const rotateY = useSpring(useTransform(x, [0, 1], [-4, 4]), { stiffness: 200, damping: 30 });
-  const glowX = useTransform(x, [0, 1], [0, 100]);
-  const glowY = useTransform(y, [0, 1], [0, 100]);
-
-  return (
-    <motion.div
-      ref={ref}
-      onMouseMove={handleMouse}
-      onMouseLeave={() => { x.set(0.5); y.set(0.5); }}
-      style={{ rotateX, rotateY, perspective: 1000 }}
-      className={className}
-    >
-      <motion.div
-        className="absolute -inset-[1px] rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-        style={{
-          background: `radial-gradient(600px circle at ${glowX}% ${glowY}%, rgba(220,38,38,0.12), transparent 40%)`,
-        }}
-      />
-      {children}
-    </motion.div>
-  );
-}
-
-function StatCard({ icon: Icon, value, suffix, label, decimal }: typeof stats[0]) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const counted = useRef(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || counted.current) return;
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !counted.current) {
-          counted.current = true;
-          const start = 0;
-          const diff = value;
-          const duration = 2000;
-          const startTime = performance.now();
-          const tick = (now: number) => {
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(decimal ? parseFloat((start + diff * eased).toFixed(1)) : Math.round(start + diff * eased));
-            if (progress < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        }
-      },
-      { threshold: 0.3 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [value, decimal]);
-
-  return (
-    <div ref={ref} className="text-center p-5 rounded-2xl bg-gradient-to-b from-red-950/30 to-black/30 border border-red-900/20 backdrop-blur-sm">
-      <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-red-700/30 to-red-900/30 border border-red-700/20 mb-3">
-        <Icon className="w-5 h-5 text-red-400" />
-      </div>
-      <div className="text-2xl lg:text-3xl font-black text-white mb-1">
-        {count}{suffix}
-      </div>
-      <div className="text-xs text-red-300/50 font-medium uppercase tracking-wider">{label}</div>
-    </div>
-  );
-}
 
 export default function PricingPage() {
   const [activeTab, setActiveTab] = useState<'free' | 'paid'>('free');
