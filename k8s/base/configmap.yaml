@@ -18,3 +18,4 @@ data:
   JWT_AUDIENCE: "comeback.ai-api"
   JWT_ACCESS_EXPIRY: "900"
   JWT_REFRESH_EXPIRY: "2592000"
+
