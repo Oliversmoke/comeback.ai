@@ -7,3 +7,4 @@ patches:
   - path: replicas-patch.yaml
     target:
       kind: Deployment
+
