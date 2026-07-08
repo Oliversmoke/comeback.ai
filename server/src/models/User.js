@@ -87,3 +87,4 @@ userSchema.index({ streak: -1 });
 export default mongoose.model('User', userSchema);
 
 
+
