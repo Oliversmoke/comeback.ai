@@ -56,6 +56,18 @@ Settings
     networks:
       - comeback.ai-net
 
+  mongodb:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: comeback-ai
+    command: mongod --quiet
+    networks:
+      - comeback.ai-net
+
   redis:
     image: redis:7-alpine
     ports:
@@ -85,17 +97,27 @@ Settings
       - "8080:8080"
     <<: *common
 
-  # Microservices
-  auth-service:
+  server:
     build:
-      context: .
-      dockerfile: Dockerfile.service
+      context: ./server
+      dockerfile: Dockerfile
       args:
-        SERVICE: auth-service
-        PORT: 8081
+        APP_VERSION: ${APP_VERSION:-1.0.0}
     ports:
-      - "8081:8081"
-    <<: *common
+      - "5000:5000"
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://mongodb:27017/comeback-ai
+      - JWT_SECRET=dev-jwt-secret-key-change-in-production
+      - JWT_EXPIRES_IN=7d
+      - APP_VERSION=${APP_VERSION:-1.0.0}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - comeback.ai-net
 
   user-service:
     build:
@@ -275,6 +297,7 @@ Settings
 
 volumes:
   pgdata:
+  mongodata:
   redisdata:
   qdrantdata:
 
