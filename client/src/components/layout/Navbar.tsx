@@ -10,16 +10,17 @@ import { useAuthStore } from '@/store/authStore';
 import { useThemeStore } from '@/store/themeStore';
 import { ThemeToggleButton } from '@/components/ui/ThemeToggle';
 import { useBranding } from '@/hooks/useBranding';
+import { glowHex } from '@/components/nexus/NexusPrimitives';
 
-const mobileNavItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Home' },
-  { href: '/goals', icon: Target, label: 'Goals' },
-  { href: '/tasks', icon: ListTodo, label: 'Tasks' },
-  { href: '/groups', icon: Users, label: 'Groups' },
-  { href: '/chat', icon: MessageSquare, label: 'Chat' },
-  { href: '/leaderboard', icon: Trophy, label: 'Rank' },
-  { href: '/ai-coach', icon: Bot, label: 'AI' },
-  { href: '/pricing', icon: Crown, label: 'Eternal' },
+const mobileNavItems: { href: string; icon: React.ComponentType<{ className?: string; color?: string }>; label: string; glow: 'blue' | 'red' | 'cyan' | 'violet' | 'green' }[] = [
+  { href: '/dashboard', icon: LayoutDashboard, label: 'Home', glow: 'blue' },
+  { href: '/goals', icon: Target, label: 'Goals', glow: 'cyan' },
+  { href: '/tasks', icon: ListTodo, label: 'Tasks', glow: 'green' },
+  { href: '/groups', icon: Users, label: 'Groups', glow: 'blue' },
+  { href: '/chat', icon: MessageSquare, label: 'Chat', glow: 'cyan' },
+  { href: '/leaderboard', icon: Trophy, label: 'Rank', glow: 'violet' },
+  { href: '/ai-coach', icon: Bot, label: 'AI', glow: 'violet' },
+  { href: '/pricing', icon: Crown, label: 'Eternal', glow: 'red' },
 ];
 
 export default function Navbar() {
@@ -31,7 +32,7 @@ export default function Navbar() {
   return (
     <>
       {/* Mobile bottom nav */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-dark-800/95 backdrop-blur-xl border-t border-dark-700/50 safe-area-bottom">
+      <nav className="nexus-panel fixed bottom-0 left-0 right-0 z-50 rounded-none border-x-0 border-b-0 safe-area-bottom lg:hidden">
         <div className="flex items-center justify-around px-2 py-2">
           {mobileNavItems.map((item) => {
             const isActive = pathname === item.href;
@@ -40,29 +41,26 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                style={{ ['--glow']: glowHex(item.glow) } as React.CSSProperties}
                 className={cn(
-                  'flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl transition-all relative',
-                  isActive ? 'text-primary-400' : 'text-dark-400 hover:text-dark-200'
+                  'nexus-item relative flex flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 transition-all',
+                  isActive ? 'nexus-item-active' : 'text-dark-400 hover:text-dark-200'
                 )}
               >
                 {isActive && (
                   <motion.div
                     layoutId="mobileActiveTab"
-                    className="absolute -top-2 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-primary-400"
+                    className="absolute -top-2 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full"
+                    style={{ background: glowHex(item.glow), boxShadow: `0 0 8px ${glowHex(item.glow)}` }}
                   />
                 )}
                 <motion.div
                   whileTap={{ scale: 0.85 }}
                   className="flex flex-col items-center gap-0.5"
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon className="h-5 w-5" color={isActive ? glowHex(item.glow) : undefined} />
                   <span className="text-[10px] font-medium">{item.label}</span>
                 </motion.div>
-                {(item as any).badge && (
-                  <span className="absolute -top-0.5 -right-1 text-[8px] px-1 py-0.5 rounded-full bg-accent-500/20 text-accent-400 border border-accent-500/30 font-medium leading-none">
-                    {(item as any).badge}
-                  </span>
-                )}
               </Link>
             );
           })}
@@ -70,13 +68,13 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile top header */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-dark-800/95 backdrop-blur-xl border-b border-dark-700/50 px-4 py-3 flex items-center justify-between">
+      <header className="nexus-panel fixed left-0 right-0 top-0 z-50 flex items-center justify-between rounded-none border-x-0 border-t-0 px-4 py-3 lg:hidden">
         <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center overflow-hidden">
+          <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-primary-500 to-accent-500">
             {hasCustomLogo ? (
-              <img src={logoUrl} alt="Logo" className="w-full h-full object-cover" />
+              <img src={logoUrl} alt="Logo" className="h-full w-full object-cover" />
             ) : (
-              <Target className="w-4 h-4 text-white" />
+              <Target className="h-4 w-4 text-white" />
             )}
           </div>
           <span className="text-lg font-bold gradient-text">comeback.AI</span>
@@ -87,15 +85,10 @@ export default function Navbar() {
             <span className="text-orange-400">🔥</span>
             <span>{user?.streak || 0}</span>
           </div>
-          <div className="text-xs text-dark-400">
-            Lv.{user?.level || 1}
-          </div>
+          <div className="text-xs text-dark-400">Lv.{user?.level || 1}</div>
           <ThemeToggleButton />
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-1.5 rounded-lg hover:bg-dark-700 transition-colors"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="rounded-lg p-1.5 transition-colors hover:bg-white/5">
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </header>
@@ -108,7 +101,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="lg:hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
             onClick={() => setMobileMenuOpen(false)}
           >
             <motion.div
@@ -116,22 +109,22 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="absolute right-0 top-0 bottom-0 w-72 bg-dark-800 border-l border-dark-700 p-6 shadow-2xl"
+              className="nexus-panel absolute bottom-0 right-0 top-0 w-72 rounded-none border-y-0 border-r-0 p-6 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 p-0.5 flex-shrink-0">
-                  <div className="w-full h-full rounded-full bg-dark-800 overflow-hidden">
+              <div className="mb-8 flex items-center gap-3">
+                <div className="h-12 w-12 flex-shrink-0 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 p-0.5">
+                  <div className="h-full w-full overflow-hidden rounded-full bg-dark-800">
                     <img
                       src={user?.avatar || `https://ui-avatars.com/api/?name=${user?.username}&background=00A8FF&color=fff`}
                       alt=""
-                      className="w-full h-full object-cover"
+                      className="h-full w-full object-cover"
                     />
                   </div>
                 </div>
                 <div className="min-w-0">
-                  <p className="font-medium truncate">{user?.displayName}</p>
-                  <p className="text-sm text-dark-400 truncate">@{user?.username}</p>
+                  <p className="truncate font-medium">{user?.displayName}</p>
+                  <p className="truncate text-sm text-dark-400">@{user?.username}</p>
                 </div>
               </div>
               <div className="space-y-1">
@@ -148,12 +141,13 @@ export default function Navbar() {
                       <Link
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
+                        style={{ ['--glow']: glowHex(item.glow) } as React.CSSProperties}
                         className={cn(
-                          'flex items-center gap-3 px-4 py-3 rounded-xl transition-all',
-                          isActive ? 'bg-primary-500/10 text-primary-400' : 'hover:bg-dark-700/50 text-dark-200'
+                          'nexus-item flex items-center gap-3 rounded-xl px-4 py-3 transition-all',
+                          isActive ? 'nexus-item-active text-primary-300' : 'text-dark-200 hover:text-dark-100'
                         )}
                       >
-                        <Icon className="w-5 h-5" />
+                        <Icon className="h-5 w-5" color={isActive ? glowHex(item.glow) : undefined} />
                         <span className="font-medium">{item.label}</span>
                       </Link>
                     </motion.div>
