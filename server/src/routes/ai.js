@@ -262,6 +262,3 @@ function getTimeOfDay() {
 }
 
 export default router;
-
-
-

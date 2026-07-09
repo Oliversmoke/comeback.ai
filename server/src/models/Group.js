@@ -43,6 +43,3 @@ groupSchema.methods.toLeaderboardJSON = function () {
 };
 
 export default mongoose.model('Group', groupSchema);
-
-
-

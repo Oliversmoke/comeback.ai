@@ -36,6 +36,3 @@ router.get('/user-rank', authenticate, catchAsync(async (req, res) => {
 }));
 
 export default router;
-
-
-
