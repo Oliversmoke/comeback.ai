@@ -46,6 +46,3 @@ taskSchema.index({ group: 1, status: 1 });
 taskSchema.index({ dateFor: 1, user: 1 });
 
 export default mongoose.model('Task', taskSchema);
-
-
-

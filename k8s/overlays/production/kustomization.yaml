@@ -1,10 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-namespace: comeback.ai
-resources:
+namespace: rickchat
+bases:
   - ../../base
-patches:
-  - path: replicas-patch.yaml
-    target:
-      kind: Deployment
-
+patchesStrategicMerge:
+  - replicas-patch.yaml

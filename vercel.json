@@ -1,11 +1,8 @@
 {
   "framework": "nextjs",
+  "rootDirectory": "client",
   "buildCommand": "npm run build",
   "installCommand": "npm install",
   "outputDirectory": ".next",
-  "devCommand": "npm run dev",
-  "env": {
-    "NEXT_PUBLIC_API_URL": "https://server-amber-two-69.vercel.app",
-    "NEXT_PUBLIC_SOCKET_URL": "https://server-amber-two-69.vercel.app"
-  }
+  "devCommand": "npm run dev"
 }

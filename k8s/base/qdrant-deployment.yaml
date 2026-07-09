@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: qdrant
-  namespace: comeback.ai
+  namespace: rickchat
 spec:
   serviceName: qdrant
   replicas: 2
@@ -43,7 +43,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: qdrant
-  namespace: comeback.ai
+  namespace: rickchat
 spec:
   selector:
     service: qdrant

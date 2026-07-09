@@ -1,4 +1,4 @@
-const CACHE = 'comeback.ai-v1';
+const CACHE = 'rickchat-v1';
 const ASSETS = [
   '/',
   '/manifest.json',

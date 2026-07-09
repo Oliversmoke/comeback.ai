@@ -555,6 +555,3 @@ export default function DashboardPage() {
     </AnimatedPage>
   );
 }
-
-
-

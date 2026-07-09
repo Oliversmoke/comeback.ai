@@ -12,8 +12,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 const protectedRoutes = ['/dashboard', '/goals', '/tasks', '/groups', '/chat', '/leaderboard', '/settings'];
 const authRoutes = ['/auth/login', '/auth/register'];
-const noSidebarRoutes = ['/', '/pricing'];
-
 
 export function Providers({ children }: { children: ReactNode }) {
   const { isAuthenticated, isLoading, setAuth, setLoading, user } = useAuthStore();
@@ -81,8 +79,6 @@ export function Providers({ children }: { children: ReactNode }) {
   }
 
   const isAuthPage = authRoutes.includes(pathname);
-  const isPublicPage = noSidebarRoutes.includes(pathname);
-  const hideLayout = isAuthPage || isPublicPage;
 
   const toastStyle = {
     background: '#1e293b',
@@ -94,7 +90,7 @@ export function Providers({ children }: { children: ReactNode }) {
     backdropFilter: 'blur(12px)',
   } as const;
 
-  if (hideLayout) {
+  if (isAuthPage) {
     return (
       <>
         <AnimatePresence mode="wait">
