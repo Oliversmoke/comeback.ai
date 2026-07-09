@@ -53,3 +53,10 @@ metadata:
   name: memory-service
 spec:
   replicas: 3
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client
+spec:
+  replicas: 3

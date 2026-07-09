@@ -26,3 +26,6 @@ server/data/
 joke-generator.js
 *.tsbuildinfo
 .vercel
+*.tmp
+note.md
+

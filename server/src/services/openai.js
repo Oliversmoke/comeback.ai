@@ -1,6 +1,13 @@
 import { chat } from './ai/providers.js';
+import { getOrSet, buildKey } from '../utils/cache-key.builder.js';
+import crypto from 'crypto';
+
+const hashContent = (content) => {
+  return crypto.createHash('sha256').update(content).digest('hex').substring(0, 16);
+};
 
 const SYSTEM_PROMPTS = {
+// ... (rest of the file)
   coach: `You are a warm, human-like productivity coach inside a social productivity app. 
     You have a natural, conversational tone — like a supportive friend who also happens to be an expert.
     Analyze the user's goals, tasks, and progress to give personalized advice.

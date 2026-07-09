@@ -1,4 +1,4 @@
-# RickChat — AI Operating System
+# comeback.ai — AI Operating System
 
 AI-powered social productivity platform combining chat, goals, tasks, AI coaching, and real-time collaboration.
 
@@ -96,7 +96,6 @@ cd client && npm run dev
 ├── k8s/                        # Kubernetes manifests
 ├── load-testing/               # k6 test scripts
 ├── docs/                       # Documentation
-└── docker-compose.yml          # Infrastructure stack
 ```
 
 ## API Endpoints
@@ -192,15 +191,24 @@ AI_PROVIDER=gemini       # Google Gemini
 
 ## Deployment
 
-### Docker
-```bash
-docker compose up -d
-```
-
 ### Kubernetes
 ```bash
+# Build and push images (replace with your registry)
+docker build -t gcr.io/comeback.ai/client:latest client/
+docker push gcr.io/comeback.ai/client:latest
+
+# Deploy everything
 kubectl apply -k k8s/overlays/production
 ```
+
+### Vercel (Next.js frontend)
+The `vercel.json` at the project root is already configured. Deploy with:
+
+```bash
+npx vercel --prod
+```
+
+Set `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SOCKET_URL`, and `NEXT_PUBLIC_GOOGLE_CLIENT_ID` in the Vercel dashboard.
 
 ### Render (Node.js backend)
 The `render.yaml` configuration deploys the Node.js server. Set environment variables via the Render dashboard.

@@ -25,3 +25,4 @@ xpTransactionSchema.index({ user: 1, createdAt: -1 });
 xpTransactionSchema.index({ user: 1, type: 1 });
 
 export default mongoose.model('XpTransaction', xpTransactionSchema);
+

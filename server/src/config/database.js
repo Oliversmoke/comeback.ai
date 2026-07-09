@@ -22,18 +22,31 @@ const connectDB = async () => {
     return conn;
   } catch (error) {
     console.error(`MongoDB connection error: ${error.message}`);
-    if (process.env.NODE_ENV === 'production') {
+    if (process.env.NODE_ENV === 'production' && process.env.VERCEL !== '1') {
       throw error;
     }
-    console.log('Falling back to in-memory MongoDB...');
+    if (process.env.NODE_ENV === 'production') {
+      console.log('Production mode without MongoDB - using in-memory fallback');
+      try {
+        process.env.MONGOMS_SYSTEM_BINDIR = '/tmp';
+        process.env.MONGOMS_CACHE_DIR = '/tmp';
+        process.env.MONGOMS_DOWNLOAD_DIR = '/tmp';
+        const { MongoMemoryServer } = await import('mongodb-memory-server');
+        const mongod = await MongoMemoryServer.create({
+          instance: { dbPath: '/tmp', storageEngine: 'ephemeralForTest' }
+        });
+        const conn = await tryConnect(mongod.getUri());
+        isConnected = true;
+        console.log(`MongoDB connected (in-memory): ${conn.connection.host}`);
+        return conn;
+      } catch (memError) {
+        console.error('In-memory fallback also failed:', memError.message);
+        console.log('Running without database - some features will be unavailable');
+      }
+    } else {
+      console.log('Running without database - some features will be unavailable');
+    }
   }
-
-  const { MongoMemoryServer } = await import('mongodb-memory-server');
-  const mongod = await MongoMemoryServer.create();
-  const conn = await tryConnect(mongod.getUri());
-  isConnected = true;
-  console.log(`MongoDB connected (in-memory): ${conn.connection.host}`);
-  return conn;
 };
 
 mongoose.connection.on('disconnected', () => {
@@ -41,3 +54,6 @@ mongoose.connection.on('disconnected', () => {
 });
 
 export default connectDB;
+
+
+

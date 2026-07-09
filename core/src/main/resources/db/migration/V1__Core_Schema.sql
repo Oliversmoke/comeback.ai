@@ -1,5 +1,5 @@
 -- ============================================================
--- RICKCHAT CORE DATABASE SCHEMA
+-- comeback.ai CORE DATABASE SCHEMA
 -- PostgreSQL Migration V1
 -- ============================================================
 
@@ -931,19 +931,19 @@ CREATE TRIGGER trg_memory_updated_at BEFORE UPDATE ON memory_entries
 -- SEED DATA
 -- ============================================================
 INSERT INTO users (id, email, username, display_name, role, email_verified)
-VALUES ('usr_seed_admin_001', 'admin@rickchat.ai', 'admin', 'System Administrator', 'super_admin', TRUE)
+VALUES ('usr_seed_admin_001', 'admin@comeback.ai', 'admin', 'System Administrator', 'super_admin', TRUE)
 ON CONFLICT (email) DO NOTHING;
 
 INSERT INTO subscription_plans (id, name, description, price, interval, features, limits)
 VALUES
-    ('plan_free', 'Free', 'Basic access to RickChat', 0, 'monthly', '["Basic chat", "100 messages/day", "1GB storage"]', '{"max_chats": 10, "max_memories": 50, "max_file_size": 10485760}'),
+    ('plan_free', 'Free', 'Basic access to comeback.ai', 0, 'monthly', '["Basic chat", "100 messages/day", "1GB storage"]', '{"max_chats": 10, "max_memories": 50, "max_file_size": 10485760}'),
     ('plan_pro', 'Pro', 'Enhanced features for power users', 19.99, 'monthly', '["Unlimited chat", "AI model selection", "Memory management", "50GB storage", "Priority support"]', '{"max_chats": -1, "max_memories": 1000, "max_file_size": 104857600}'),
     ('plan_enterprise', 'Enterprise', 'Full platform access with custom AI', 99.99, 'monthly', '["Everything in Pro", "Custom AI agents", "Advanced analytics", "1TB storage", "API access", "Dedicated support"]', '{"max_chats": -1, "max_memories": -1, "max_file_size": 1073741824}')
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO system_config (key, value, description, is_public)
 VALUES
-    ('platform.name', '"RickChat"', 'Platform name', true),
+    ('platform.name', '"comeback.ai"', 'Platform name', true),
     ('platform.version', '"1.0.0"', 'Current platform version', true),
     ('ai.default_model', '"gpt-4"', 'Default AI model', true),
     ('ai.available_models', '["gpt-4", "gpt-4-turbo", "gpt-3.5-turbo", "gemini-pro", "claude-3-opus", "claude-3-sonnet"]', 'Available AI models', true),

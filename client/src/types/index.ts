@@ -287,3 +287,7 @@ export interface AdaptationReport {
   areasForGrowth: string[];
   adaptationScore: number;
 }
+
+
+
+

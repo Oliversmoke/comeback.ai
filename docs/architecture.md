@@ -1,8 +1,8 @@
-# RickChat Architecture
+# comeback.ai Architecture
 
 ## Overview
 
-RickChat is a multi-service backend platform powering an AI Operating System with 18 microservices, each handling a specific domain. The architecture follows a distributed monolith pattern with an API Gateway providing unified access.
+comeback.ai is a multi-service backend platform powering an AI Operating System with 18 microservices, each handling a specific domain. The architecture follows a distributed monolith pattern with an API Gateway providing unified access.
 
 ## Architecture Diagram
 
@@ -69,3 +69,4 @@ RickChat is a multi-service backend platform powering an AI Operating System wit
 - **Synchronous**: HTTP REST between API Gateway and services
 - **Asynchronous**: PubSub messages for background tasks
 - **Real-time**: WebSocket connections managed by Chat Service
+

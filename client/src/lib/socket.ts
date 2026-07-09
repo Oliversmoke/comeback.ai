@@ -65,3 +65,6 @@ export const sendTyping = (groupId: string, isTyping: boolean) => {
 export const markAsRead = (messageIds: string[], groupId: string) => {
   socket?.emit('message:read', { messageIds, groupId });
 };
+
+
+
