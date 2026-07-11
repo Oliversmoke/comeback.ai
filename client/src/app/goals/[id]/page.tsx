@@ -232,7 +232,7 @@ export default function GoalDetailPage() {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-dark-400">XP Awarded</span>
-                  <span className="font-medium text-purple-400">{goal.xpAwarded || 0} XP</span>
+                  <span className="font-medium text-accent-400">{goal.xpAwarded || 0} XP</span>
                 </div>
               </div>
             </div>

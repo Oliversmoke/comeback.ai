@@ -185,7 +185,7 @@ export default function GroupsPage() {
                     </div>
                     <div className="flex items-center justify-between text-sm text-dark-400">
                       <span>{group.memberCount || group.members?.length || 0} members</span>
-                      <span className="text-purple-400">{group.totalXp || 0} XP</span>
+                      <span className="text-accent-400">{group.totalXp || 0} XP</span>
                     </div>
                   </motion.div>
                 </Link>

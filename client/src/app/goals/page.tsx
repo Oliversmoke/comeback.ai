@@ -167,7 +167,7 @@ export default function GoalsPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className={`badge ${getStatusColor(goal.status)}`}>{goal.status}</span>
-                    <span className="text-purple-400">{goal.milestones?.filter((m) => m.isCompleted).length}/{goal.milestones?.length} ms</span>
+                    <span className="text-accent-400">{goal.milestones?.filter((m) => m.isCompleted).length}/{goal.milestones?.length} ms</span>
                   </div>
                 </div>
               </motion.div>

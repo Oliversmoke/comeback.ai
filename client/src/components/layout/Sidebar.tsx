@@ -26,8 +26,8 @@ const navItems: NavItem[] = [
   { href: '/tasks', label: 'Tasks', icon: ListTodo, glow: 'green' },
   { href: '/groups', label: 'Groups', icon: Users, glow: 'blue' },
   { href: '/chat', label: 'Chat', icon: MessageSquare, glow: 'cyan' },
-  { href: '/leaderboard', label: 'Leaderboard', icon: Trophy, glow: 'violet' },
-  { href: '/ai-coach', label: 'AI Coach', icon: Bot, glow: 'violet' },
+  { href: '/leaderboard', label: 'Leaderboard', icon: Trophy, glow: 'red' },
+  { href: '/ai-coach', label: 'AI Coach', icon: Bot, glow: 'cyan' },
   { href: '/pricing', label: 'Eternal', icon: Crown, glow: 'red' },
 ];
 

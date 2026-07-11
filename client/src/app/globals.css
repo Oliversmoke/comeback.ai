@@ -13,15 +13,15 @@
   --color-primary-800: #004d99;
   --color-primary-900: #0047ab; /* Deep Royal Blue */
 
-  /* Accent Colors: Neon Magenta (#FF00FF) & Electric Purple (#C000FF) */
-  --color-accent-50: #fff0ff;
-  --color-accent-100: #ffccff;
-  --color-accent-200: #ff99ff;
-  --color-accent-300: #ff66ff;
-  --color-accent-400: #9d4edd; /* Purple Mist */
-  --color-accent-500: #ff00ff; /* Neon Magenta */
-  --color-accent-600: #c000ff; /* Electric Purple */
-  --color-accent-700: #8a2bbe; /* Violet Glow */
+  /* Accent Colors: Neon Red (#FF2055) & Hot Signal Red (#FF1E1E) */
+  --color-accent-50: #fff0f3;
+  --color-accent-100: #ffd6df;
+  --color-accent-200: #ff9bb0;
+  --color-accent-300: #ff5577;
+  --color-accent-400: #ff3a5e;
+  --color-accent-500: #ff2055; /* Neon Red */
+  --color-accent-600: #ff1e1e; /* Signal Red */
+  --color-accent-700: #c4143b; /* Deep Crimson */
 
   /* Dark/Background Colors: Rich Black (#050510) & Midnight Blue (#0B1020) */
   --color-dark-50: #f8fafc;
@@ -44,11 +44,11 @@
 
   /* Success, Warning, Error, Info from palette */
   --color-success: #66fcf1; /* Soft Cyan */
-  --color-warning: #b967ff; /* Lavender Neon */
-  --color-error: #ff3cac;   /* Fuchsia Glow */
+  --color-warning: #ffb347; /* Amber Signal */
+  --color-error: #ff2055;   /* Neon Red */
   --color-info: #4deaff;    /* Neon Cyan */
-  --color-xp: #ff00ff;      /* Neon Magenta */
-  --color-streak: #ff4fd8;  /* Hot Pink */
+  --color-xp: #ff2055;      /* Neon Red */
+  --color-streak: #ff6a3d;  /* Ember Orange */
 
   /* Animations remain the same */
   --animate-float: float 3s ease-in-out infinite;
@@ -116,7 +116,7 @@
 
   .glass-card-gradient {
     @apply relative rounded-2xl;
-    background: linear-gradient(135deg, rgba(0, 168, 255, 0.06), rgba(255, 0, 255, 0.06));
+    background: linear-gradient(135deg, rgba(0, 168, 255, 0.06), rgba(255, 32, 85, 0.06));
     backdrop-filter: blur(24px);
   }
 
@@ -126,7 +126,7 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, rgba(0, 168, 255, 0.3), rgba(255, 0, 255, 0.15), transparent);
+    background: linear-gradient(135deg, rgba(0, 168, 255, 0.3), rgba(255, 32, 85, 0.15), transparent);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -150,7 +150,7 @@
     position: absolute;
     inset: -1px;
     border-radius: inherit;
-    background: linear-gradient(135deg, rgba(0, 168, 255, 0.15), transparent 40%, transparent 60%, rgba(255, 0, 255, 0.1));
+    background: linear-gradient(135deg, rgba(0, 168, 255, 0.15), transparent 40%, transparent 60%, rgba(255, 32, 85, 0.1));
     z-index: -1;
     opacity: 0;
     transition: opacity 0.4s ease;
@@ -428,24 +428,85 @@
   background-size: 40%;
   background-repeat: no-repeat;
   background-position: center;
-  filter: drop-shadow(0 0 50px #00A8FF) drop-shadow(0 0 80px #FF00FF);
+  filter: drop-shadow(0 0 50px #00A8FF) drop-shadow(0 0 80px #FF2055);
   opacity: .18;
   animation: logoFloat 8s ease-in-out infinite;
 }
 
 .jinx-glow {
-  box-shadow: 0 0 10px #00A8FF, 0 0 20px #00A8FF, 0 0 40px #C000FF, 0 0 60px #FF00FF;
+  box-shadow: 0 0 10px #00A8FF, 0 0 20px #00A8FF, 0 0 40px #FF2055, 0 0 60px #FF2055;
 }
 
 .mouse-light {
   position: fixed;
-  width: 500px;
-  height: 500px;
+  width: 520px;
+  height: 520px;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(0,168,255,.25), rgba(255,0,255,.12), transparent 70%);
+  background: radial-gradient(circle, rgba(0,168,255,.22), rgba(255,32,85,.10), transparent 70%);
   filter: blur(50px);
   z-index: 0;
+  transition: opacity .4s ease;
+}
+
+/* Particle canvas + energy line field (driven by JinxEffects) */
+.jinx-particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.jinx-energy {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.jinx-energy::before,
+.jinx-energy::after {
+  content: '';
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,168,255,.5), rgba(255,32,85,.5), transparent);
+  opacity: .35;
+  will-change: transform;
+}
+
+.jinx-energy::before { top: 28%; animation: energySweep 11s linear infinite; }
+.jinx-energy::after {
+  top: 71%;
+  background: linear-gradient(90deg, transparent, rgba(255,32,85,.45), rgba(0,168,255,.45), transparent);
+  animation: energySweep 14s linear infinite 4s;
+}
+
+/* Noise / film-grain overlay for cinematic depth */
+.jinx-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Spotlight following the cursor (set via --mx/--my motion values) */
+.cursor-spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(0,168,255,.06), transparent 60%);
+}
+
+@keyframes energySweep {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(80%); }
 }
 
 @keyframes logoFloat {
@@ -563,6 +624,12 @@
   .nexus-streak { opacity: 0.18; }
   .nexus-panel { transition: none; }
   .nexus-item::before { display: none; }
+
+  .jinx-energy::before,
+  .jinx-energy::after { animation: none !important; opacity: 0.12; }
+  .jinx-background { animation: none !important; }
+  .mouse-light,
+  .cursor-spotlight { display: none !important; }
 }
 
 /* Sidebar / mobile-menu nav items in the Neo Nexus language */

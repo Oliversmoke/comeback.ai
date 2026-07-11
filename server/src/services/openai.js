@@ -1,5 +1,6 @@
 import { chat } from './ai/providers.js';
-import { getOrSet, buildKey } from '../utils/cache-key.builder.js';
+import { getOrSet } from '../utils/cache.js';
+import { buildKey } from '../utils/cache-key.builder.js';
 import crypto from 'crypto';
 
 const hashContent = (content) => {

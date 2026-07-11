@@ -40,13 +40,13 @@ const server = http.createServer(app);
 // Security
 app.use(helmet({ contentSecurityPolicy: false }));
 const allowedOrigins = [
-  process.env.FRONTEND_URL,
+  ...(process.env.FRONTEND_URL || '').split(',').map((o) => o.trim()).filter(Boolean),
   'http://localhost:3000',
   'http://localhost:3001',
   /\.trycloudflare\.com$/,
   /\.ngrok-free\.dev$/,
   /\.ngrok\.io$/,
-].filter(Boolean);
+];
 app.use(cors({
   origin: (origin, cb) => {
     if (!origin) return cb(null, true);

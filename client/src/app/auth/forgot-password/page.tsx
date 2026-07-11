@@ -30,7 +30,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-dark-900 p-4 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
       <div className="absolute inset-0 bg-dots-pattern opacity-50" />
       {hasCustomBackground ? (
         <img src={backgroundUrl} alt="" className="absolute inset-0 w-full h-full object-cover opacity-20" />

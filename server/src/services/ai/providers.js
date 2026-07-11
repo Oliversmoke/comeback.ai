@@ -5,7 +5,9 @@ class OpenAIProvider {
 
   async initialize() {
     const { default: OpenAI } = await import('openai');
-    this.client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    const config = { apiKey: process.env.OPENAI_API_KEY };
+    if (process.env.OPENAI_BASE_URL) config.baseURL = process.env.OPENAI_BASE_URL;
+    this.client = new OpenAI(config);
   }
 
   async chat(messages, options = {}) {

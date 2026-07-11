@@ -18,8 +18,8 @@ const mobileNavItems: { href: string; icon: React.ComponentType<{ className?: st
   { href: '/tasks', icon: ListTodo, label: 'Tasks', glow: 'green' },
   { href: '/groups', icon: Users, label: 'Groups', glow: 'blue' },
   { href: '/chat', icon: MessageSquare, label: 'Chat', glow: 'cyan' },
-  { href: '/leaderboard', icon: Trophy, label: 'Rank', glow: 'violet' },
-  { href: '/ai-coach', icon: Bot, label: 'AI', glow: 'violet' },
+  { href: '/leaderboard', icon: Trophy, label: 'Rank', glow: 'red' },
+  { href: '/ai-coach', icon: Bot, label: 'AI', glow: 'cyan' },
   { href: '/pricing', icon: Crown, label: 'Eternal', glow: 'red' },
 ];
 

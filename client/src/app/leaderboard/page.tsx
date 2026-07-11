@@ -163,7 +163,7 @@ export default function LeaderboardPage() {
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="text-lg font-bold text-purple-400">{(entry as LeaderboardEntry).xp.toLocaleString()}</p>
+                      <p className="text-lg font-bold text-accent-400">{(entry as LeaderboardEntry).xp.toLocaleString()}</p>
                       <p className="text-xs text-dark-400">XP</p>
                     </div>
                   </>
@@ -177,7 +177,7 @@ export default function LeaderboardPage() {
                       <p className="text-xs text-dark-400">{(entry as GroupLeaderboardEntry).memberCount} members</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-lg font-bold text-purple-400">{(entry as GroupLeaderboardEntry).totalXp.toLocaleString()}</p>
+                      <p className="text-lg font-bold text-accent-400">{(entry as GroupLeaderboardEntry).totalXp.toLocaleString()}</p>
                       <p className="text-xs text-dark-400">Total XP</p>
                     </div>
                   </>
@@ -209,7 +209,7 @@ export default function LeaderboardPage() {
                       <p className="text-sm font-medium">{(entry as LeaderboardEntry).displayName || (entry as LeaderboardEntry).username}</p>
                       <p className="text-xs text-dark-400">Level {(entry as LeaderboardEntry).level}</p>
                     </div>
-                    <span className="text-purple-400 font-semibold">{(entry as LeaderboardEntry).xp.toLocaleString()}</span>
+                    <span className="text-accent-400 font-semibold">{(entry as LeaderboardEntry).xp.toLocaleString()}</span>
                   </>
                 ) : (
                   <>
@@ -220,7 +220,7 @@ export default function LeaderboardPage() {
                       <p className="text-sm font-medium">{(entry as GroupLeaderboardEntry).name}</p>
                       <p className="text-xs text-dark-400">{(entry as GroupLeaderboardEntry).memberCount} members</p>
                     </div>
-                    <span className="text-purple-400 font-semibold">{(entry as GroupLeaderboardEntry).totalXp.toLocaleString()}</span>
+                    <span className="text-accent-400 font-semibold">{(entry as GroupLeaderboardEntry).totalXp.toLocaleString()}</span>
                   </>
                 )}
               </motion.div>

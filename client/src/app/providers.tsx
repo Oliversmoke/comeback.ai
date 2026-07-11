@@ -122,7 +122,7 @@ export function Providers({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="relative min-h-screen bg-dark-900">
+    <div className="relative min-h-screen">
       <Navbar />
       <div className="relative flex lg:pt-0 pt-14 pb-16 lg:pb-0">
         <Sidebar />

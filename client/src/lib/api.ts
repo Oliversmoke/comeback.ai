@@ -52,9 +52,10 @@ api.interceptors.response.use(
       } catch {
         localStorage.removeItem('accessToken');
         localStorage.removeItem('refreshToken');
-        if (typeof window !== 'undefined') {
-          window.location.href = '/auth/login';
-        }
+        // Clear auth client-side so providers can redirect without a full page reload.
+        import('@/store/authStore')
+          .then((m) => m.useAuthStore.getState().logout())
+          .catch(() => {});
       }
     }
     return Promise.reject(error);

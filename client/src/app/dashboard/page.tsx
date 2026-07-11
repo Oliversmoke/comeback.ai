@@ -232,7 +232,7 @@ export default function DashboardPage() {
 
         {/* Rank */}
         <StaggerItem>
-          <HoloCard glow="violet" className="h-full p-5">
+          <HoloCard glow="red" className="h-full p-5">
             <div className="mb-3 flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-500/15 text-accent-400">
                 <TrendingUp className="h-5 w-5" />
@@ -385,7 +385,7 @@ export default function DashboardPage() {
         <div className="space-y-6">
           {/* AI Coach */}
           <ScaleIn>
-            <HoloCard glow="violet" tilt={false} className="p-6">
+            <HoloCard glow="red" tilt={false} className="p-6">
               <div className="mb-4 flex items-center gap-3">
                 <AICoachOrb size={40} active={!insights}>
                   <Bot className="h-4 w-4" />

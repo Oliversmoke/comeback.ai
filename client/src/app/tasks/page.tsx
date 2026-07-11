@@ -185,12 +185,12 @@ export default function TasksPage() {
                     whileTap={{ scale: 0.85 }}
                     className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all flex-shrink-0 ${
                       task.status === 'pending_review'
-                        ? 'border-purple-400 bg-purple-500/20'
+                        ? 'border-accent-400 bg-accent-500/20'
                         : 'border-dark-400 hover:border-green-400 hover:bg-green-500/20'
                     }`}
                   >
                     <div className={`w-3 h-3 rounded-full transition-colors ${
-                      task.status === 'pending_review' ? 'bg-purple-400 animate-pulse' : 'hover:bg-green-400'
+                      task.status === 'pending_review' ? 'bg-accent-400 animate-pulse' : 'hover:bg-green-400'
                     }`} />
                   </motion.button>
 
@@ -204,7 +204,7 @@ export default function TasksPage() {
                           initial={{ rotate: -20, scale: 0 }}
                           animate={{ rotate: 0, scale: 1 }}
                         >
-                          <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+                          <Sparkles className="w-3.5 h-3.5 text-accent-400" />
                         </motion.div>
                       )}
                     </div>
@@ -221,7 +221,7 @@ export default function TasksPage() {
                   </div>
 
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-medium text-purple-400/80">+{task.xpReward}XP</span>
+                    <span className="text-xs font-medium text-accent-400/80">+{task.xpReward}XP</span>
                     <motion.button
                       onClick={() => deleteTask(task._id)}
                       whileHover={{ scale: 1.1 }}

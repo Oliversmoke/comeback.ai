@@ -28,7 +28,7 @@ const GLOW: Record<NexusGlow, { spot: string; ring: string; hex: string }> = {
   blue: { spot: '0, 168, 255', ring: 'rgba(0, 168, 255, 0.4)', hex: '#00A8FF' },
   red: { spot: '255, 32, 85', ring: 'rgba(255, 32, 85, 0.38)', hex: '#FF2055' },
   cyan: { spot: '77, 234, 255', ring: 'rgba(77, 234, 255, 0.38)', hex: '#4DEAFF' },
-  violet: { spot: '192, 0, 255', ring: 'rgba(192, 0, 255, 0.36)', hex: '#C000FF' },
+  violet: { spot: '255, 61, 113', ring: 'rgba(255, 61, 113, 0.36)', hex: '#FF3D71' },
   green: { spot: '102, 252, 241', ring: 'rgba(102, 252, 241, 0.34)', hex: '#66FCF1' },
 };
 
