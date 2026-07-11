@@ -1,8 +1,8 @@
 package com.rickchat.core.monitoring
 
 import com.rickchat.core.config.AppConfig
-import io.micrometer.prometheus.PrometheusConfig
-import io.micrometer.prometheus.PrometheusMeterRegistry
+import io.micrometer.prometheusmetrics.PrometheusConfig
+import io.micrometer.prometheusmetrics.PrometheusMeterRegistry
 
 class MetricsRegistry(private val config: AppConfig) {
     val registry = PrometheusMeterRegistry(PrometheusConfig.DEFAULT)

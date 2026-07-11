@@ -1,11 +1,11 @@
 package com.rickchat.core.security
 
 import com.rickchat.core.config.AppConfig
-import io.ktor.server.plugins.ratelimit.RateLimitConfig
+import io.ktor.server.plugins.ratelimit.RateLimitProviderConfig
+import kotlin.time.Duration.Companion.minutes
 
 class RateLimiter(private val appConfig: AppConfig) {
-    fun global(): RateLimitConfig.() -> Unit = {
-        rate = 100
-        per = 60_000
+    fun global(): RateLimitProviderConfig.() -> Unit = {
+        rateLimiter(limit = 100, refillPeriod = 1.minutes)
     }
 }

@@ -34,11 +34,7 @@ fun Application.configureErrorHandling() {
             )
         }
 
-        exception<io.ktor.server.auth.jwt.InvalidJWTTokenException> { call, _ ->
-            call.respond(HttpStatusCode.Unauthorized, error<String>("invalid_token", "Invalid or expired token"))
-        }
-
-        exception<kotlinx.serialization.json.JsonDecodingException> { call, cause ->
+        exception<kotlinx.serialization.SerializationException> { call, cause ->
             call.respond(
                 HttpStatusCode.BadRequest,
                 error<String>("invalid_json", "Invalid JSON in request body: ${cause.message}")

@@ -13,10 +13,9 @@ class JwtService(private val appConfig: AppConfig) {
         .build()
 
     fun validate(credential: JWTCredential): JWTPrincipal? {
-        return try {
-            val payload = verifier.verify(credential.token)
-            JWTPrincipal(payload)
-        } catch (e: Exception) {
+        return if (credential.payload.audience?.contains(appConfig.jwt.audience) == true) {
+            JWTPrincipal(credential.payload)
+        } else {
             null
         }
     }

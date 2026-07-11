@@ -34,7 +34,7 @@ class InternalException(message: String, cause: Throwable? = null) :
     AppException(HttpStatusCode.InternalServerError, message, "internal_error")
 
 class FileTooLargeException(maxSize: Long) :
-    AppException(HttpStatusCode.RequestEntityTooLarge, "File exceeds maximum size of $maxSize bytes", "file_too_large")
+    AppException(HttpStatusCode.PayloadTooLarge, "File exceeds maximum size of $maxSize bytes", "file_too_large")
 
 class UnsupportedMediaTypeException(type: String) :
     AppException(HttpStatusCode.UnsupportedMediaType, "Unsupported media type: $type", "unsupported_media_type")

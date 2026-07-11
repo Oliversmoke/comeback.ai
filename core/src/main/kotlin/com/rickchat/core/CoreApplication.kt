@@ -9,7 +9,6 @@ import com.rickchat.core.plugin.configurePlugins
 import com.rickchat.core.security.JwtService
 import com.rickchat.core.security.RateLimiter
 import io.ktor.server.application.Application
-import io.ktor.server.engine.ApplicationEngine
 import io.ktor.server.engine.embeddedServer
 import io.ktor.server.netty.Netty
 import org.slf4j.LoggerFactory
@@ -17,7 +16,7 @@ import org.slf4j.LoggerFactory
 class CoreApplication {
     private val logger = LoggerFactory.getLogger(CoreApplication::class.java)
 
-    fun start(): ApplicationEngine {
+    fun start() {
         val appConfig = AppConfig.load()
         val jwtService = JwtService(appConfig)
         val rateLimiter = RateLimiter(appConfig)
@@ -33,8 +32,9 @@ class CoreApplication {
         logger.info("Database: ${appConfig.database.url}")
         logger.info("Redis: ${appConfig.redis.host}:${appConfig.redis.port}")
         logger.info("Qdrant: ${appConfig.qdrant.host}:${appConfig.qdrant.port}")
+        logger.info("Redis client ready: $redisClient, Qdrant endpoint: ${qdrantManager.endpoint}")
 
-        return embeddedServer(Netty, port = appConfig.app.port, host = appConfig.app.host) {
+        embeddedServer(Netty, port = appConfig.app.port, host = appConfig.app.host) {
             configurePlugins(appConfig, jwtService, rateLimiter)
             configureRoutes()
         }.start(wait = true)

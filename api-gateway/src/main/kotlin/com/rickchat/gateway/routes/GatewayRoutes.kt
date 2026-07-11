@@ -17,8 +17,10 @@ import io.ktor.server.application.ApplicationCall
 import io.ktor.server.auth.authenticate
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Route
+import io.ktor.server.routing.delete
 import io.ktor.server.routing.get
 import io.ktor.server.routing.post
+import io.ktor.server.routing.put
 import io.ktor.server.routing.route
 import kotlinx.serialization.json.Json
 import org.koin.ktor.ext.inject
@@ -48,7 +50,7 @@ class GatewayRoutes {
     )
 
     fun register(route: Route) {
-        route {
+        route.apply {
             get("/health") {
                 call.respond(success(mapOf("status" to "healthy", "service" to "api-gateway")))
             }

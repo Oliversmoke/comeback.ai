@@ -10,18 +10,19 @@ class RedisClient(private val config: RedisConfig) {
         maxTotal = config.poolSize
         maxIdle = config.poolSize / 2
         minIdle = 2
-        isTestOnBorrow = true
-        isTestOnReturn = true
-        isTestWhileIdle = true
-        timeBetweenEvictionRunsMillis = 30000
-        minEvictableIdleTimeMillis = 60000
+        testOnBorrow = true
+        testOnReturn = true
+        testWhileIdle = true
     }
 
-    private val pool = if (config.password.isNotBlank()) {
-        JedisPool(poolConfig, config.host, config.port, 2000, config.password, config.database)
-    } else {
-        JedisPool(poolConfig, config.host, config.port, 2000, config.database)
-    }
+    private val pool = JedisPool(
+        poolConfig,
+        config.host,
+        config.port,
+        2000,
+        config.password.ifBlank { null },
+        config.database
+    )
 
     fun <T> use(block: (redis.clients.jedis.Jedis) -> T): T {
         pool.resource.use { jedis -> return block(jedis) }
