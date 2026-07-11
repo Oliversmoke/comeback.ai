@@ -200,12 +200,6 @@ process.on('uncaughtException', (error) => {
   console.error('The application will continue running but this should be investigated.');
 });
 
-if (process.env.VERCEL !== '1') {
-  startServer();
-}
+startServer();
 
 export { app, server };
-
-
-
-

@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'ai.comeback.ai',
+  appId: 'ai.rickchat.app',
   appName: 'comeback.AI',
   webDir: 'out',
   server: {

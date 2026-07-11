@@ -2,7 +2,6 @@ import User from '../models/User.js';
 import XpTransaction from '../models/XpTransaction.js';
 import Group from '../models/Group.js';
 import * as cache from '../utils/cache.js';
-import { buildKey } from '../utils/cache-key.builder.js';
 
 const LEVEL_THRESHOLDS = [
   0, 100, 250, 500, 1000, 1750, 2750, 4000, 5500, 7500,
@@ -85,9 +84,7 @@ export const updateStreak = async (userId) => {
 };
 
 export const getLeaderboard = async (limit = 20, groupId = null) => {
-  const cacheKey = groupId
-    ? buildKey(`leaderboard:group:${groupId}:${limit}`)
-    : buildKey(`leaderboard:global:${limit}`);
+  const cacheKey = groupId ? `leaderboard:group:${groupId}:${limit}` : `leaderboard:global:${limit}`;
   const cached = cache.get(cacheKey);
   if (cached) return cached;
 
@@ -133,7 +130,7 @@ export const getLeaderboard = async (limit = 20, groupId = null) => {
 };
 
 export const getGroupLeaderboard = async (limit = 20) => {
-  const cacheKey = buildKey(`leaderboard:groups:${limit}`);
+  const cacheKey = `leaderboard:groups:${limit}`;
   const cached = cache.get(cacheKey);
   if (cached) return cached;
 
@@ -150,6 +147,3 @@ export const getGroupLeaderboard = async (limit = 20) => {
   cache.set(cacheKey, result, 30_000);
   return result;
 };
-
-
-

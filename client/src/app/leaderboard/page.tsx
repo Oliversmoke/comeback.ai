@@ -52,40 +52,42 @@ export default function LeaderboardPage() {
 
       <FadeIn>
         <div className="flex gap-3 mb-6">
-          <motion.button
-            layout
-            onClick={() => setTab('users')}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className={`filter-btn relative flex items-center gap-2 ${
-              tab === 'users' ? 'filter-btn-active' : 'filter-btn-inactive'
-            }`}
-          >
-            <Users className="w-4 h-4" /> Users
-            {tab === 'users' && (
-              <motion.div
-                layoutId="leaderboardTab"
-                className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-primary-500"
-              />
-            )}
-          </motion.button>
-          <motion.button
-            layout
-            onClick={() => setTab('groups')}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className={`filter-btn relative flex items-center gap-2 ${
-              tab === 'groups' ? 'filter-btn-active' : 'filter-btn-inactive'
-            }`}
-          >
-            <Trophy className="w-4 h-4" /> Groups
-            {tab === 'groups' && (
-              <motion.div
-                layoutId="leaderboardTab"
-                className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-primary-500"
-              />
-            )}
-          </motion.button>
+          <AnimatePresence mode="popLayout">
+            <motion.button
+              layout
+              onClick={() => setTab('users')}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className={`filter-btn relative flex items-center gap-2 ${
+                tab === 'users' ? 'filter-btn-active' : 'filter-btn-inactive'
+              }`}
+            >
+              <Users className="w-4 h-4" /> Users
+              {tab === 'users' && (
+                <motion.div
+                  layoutId="leaderboardTab"
+                  className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-primary-500"
+                />
+              )}
+            </motion.button>
+            <motion.button
+              layout
+              onClick={() => setTab('groups')}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className={`filter-btn relative flex items-center gap-2 ${
+                tab === 'groups' ? 'filter-btn-active' : 'filter-btn-inactive'
+              }`}
+            >
+              <Trophy className="w-4 h-4" /> Groups
+              {tab === 'groups' && (
+                <motion.div
+                  layoutId="leaderboardTab"
+                  className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-primary-500"
+                />
+              )}
+            </motion.button>
+          </AnimatePresence>
         </div>
       </FadeIn>
 
@@ -231,6 +233,3 @@ export default function LeaderboardPage() {
     </AnimatedPage>
   );
 }
-
-
-

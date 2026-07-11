@@ -1,6 +1,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-namespace: comeback.ai
+namespace: rickchat
 
 resources:
   - namespace.yaml
@@ -9,10 +9,9 @@ resources:
   - qdrant-deployment.yaml
   - api-gateway-deployment.yaml
   - services-deployment.yaml
-  - client-deployment.yaml
   - configmap.yaml
   - secrets.yaml
 
 commonLabels:
-  app: comeback.ai
+  app: rickchat
   environment: production

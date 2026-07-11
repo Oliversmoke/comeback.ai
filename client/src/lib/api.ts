@@ -221,4 +221,3 @@ export const psychologyAPI = {
   getAdaptiveInsights: () =>
     api.post('/psychology/adaptive-insights'),
 };
-

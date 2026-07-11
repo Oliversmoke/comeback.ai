@@ -15,7 +15,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "comeback.ai"
+rootProject.name = "rickchat"
 
 include(
     ":core",

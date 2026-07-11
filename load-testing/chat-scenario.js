@@ -26,7 +26,7 @@ export const options = {
 };
 
 const users = Array.from({ length: 100 }, (_, i) => ({
-  email: `loadtest${i}@comeback.ai`,
+  email: `loadtest${i}@rickchat.ai`,
   password: 'TestP@ss123',
   username: `loaduser${i}`,
 }));

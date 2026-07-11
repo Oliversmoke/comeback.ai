@@ -36,6 +36,3 @@ goalSchema.index({ user: 1, status: 1 });
 goalSchema.index({ category: 1, status: 1 });
 
 export default mongoose.model('Goal', goalSchema);
-
-
-
