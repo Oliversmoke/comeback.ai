@@ -9,6 +9,7 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { pathToFileURL } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '..', '.env') });
 
@@ -34,8 +35,8 @@ import brandingRoutes from './routes/branding.js';
 import psychologyRoutes from './routes/psychology.js';
 import { startBackupSchedule } from './services/backupService.js';
 
+const buildApp = ({ unified = false } = {}) => {
 const app = express();
-const server = http.createServer(app);
 
 // Security
 app.use(helmet({ contentSecurityPolicy: false }));
@@ -121,15 +122,24 @@ app.use('/api/achievements', achievementRoutes);
 app.use('/api/branding', brandingRoutes);
 app.use('/api/psychology', psychologyRoutes);
 
-// 404 handler
-app.use((req, res) => {
-  res.status(404).json({ success: false, message: `Route ${req.originalUrl} not found` });
-});
+// 404 handler (standalone mode only). In unified mode the Next.js request
+// handler takes over for unmatched (non-API) routes, so we defer instead.
+if (unified) {
+  app.use((req, res, nextFn) => nextFn());
+} else {
+  app.use((req, res) => {
+    res.status(404).json({ success: false, message: `Route ${req.originalUrl} not found` });
+  });
+  app.use(errorHandler);
+}
 
-// Error handler
-app.use(errorHandler);
+return app;
+};
+
+export const createApp = (opts) => buildApp(opts);
 
 // Start server
+let server;
 const PORT = process.env.PORT || 5000;
 
 const validateEnv = () => {
@@ -141,15 +151,24 @@ const validateEnv = () => {
   }
 };
 
+// Connects to the database, initializes AI, wires Socket.IO and the backup
+// scheduler. Shared by the standalone and unified server entrypoints so all
+// services run inside a single process.
+export const initializeServices = async (httpServer) => {
+  await connectDB();
+  await initializeAI();
+  if (httpServer) configureSocket(httpServer);
+  startBackupSchedule();
+};
+
 const startServer = async () => {
   try {
     validateEnv();
 
-    await connectDB();
+    const app = createApp();
+    server = http.createServer(app);
 
-    await initializeAI();
-
-    configureSocket(server);
+    await initializeServices(server);
 
     server.listen(PORT, () => {
       console.log(`\n🚀 comeback.AI API Server`);
@@ -157,16 +176,9 @@ const startServer = async () => {
       console.log(`🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
       console.log(`🔗 URL: http://localhost:${PORT}`);
       console.log(`💬 WebSocket: ws://localhost:${PORT}\n`);
-      startBackupSchedule();
     });
 
-    server.on('error', (error) => {
-      if (error.code === 'EADDRINUSE') {
-        console.error(`Port ${PORT} is already in use. Try a different port or kill the existing process.`);
-        process.exit(1);
-      }
-      throw error;
-    });
+    return server;
   } catch (error) {
     console.error('Failed to start server:', error);
     process.exit(1);
@@ -200,6 +212,11 @@ process.on('uncaughtException', (error) => {
   console.error('The application will continue running but this should be investigated.');
 });
 
-startServer();
+// Only auto-start when this file is executed directly (not when imported by the
+// unified server entrypoint).
+const isMainModule = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMainModule) {
+  startServer();
+}
 
-export { app, server };
+export { startServer, errorHandler };

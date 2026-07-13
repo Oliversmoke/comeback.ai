@@ -29,7 +29,7 @@ export default function SettingsPage() {
     bio: user?.bio || '',
   });
   const [saving, setSaving] = useState(false);
-  const { logoUrl, backgroundUrl, hasCustomLogo, hasCustomBackground, loading: brandingLoading } = useBranding();
+  const { logoUrl, backgroundUrl, hasCustomLogo, hasCustomBackground, loading: brandingLoading, refresh: refreshBranding } = useBranding();
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [uploadingBg, setUploadingBg] = useState(false);
 
@@ -213,7 +213,7 @@ export default function SettingsPage() {
                                   headers: { 'Content-Type': 'multipart/form-data' },
                                 });
                                 toast.success('Logo updated');
-                                window.location.reload();
+                                await refreshBranding();
                               } catch { toast.error('Failed to upload logo'); }
                               finally { setUploadingLogo(false); }
                             }}
@@ -225,7 +225,7 @@ export default function SettingsPage() {
                               try {
                                 await api.delete('/branding/logo');
                                 toast.success('Logo reset to default');
-                                window.location.reload();
+                                await refreshBranding();
                               } catch { toast.error('Failed to reset'); }
                             }}
                             className="text-xs text-red-400 hover:text-red-300 flex items-center gap-1"
@@ -267,7 +267,7 @@ export default function SettingsPage() {
                                   headers: { 'Content-Type': 'multipart/form-data' },
                                 });
                                 toast.success('Background updated');
-                                window.location.reload();
+                                await refreshBranding();
                               } catch { toast.error('Failed to upload background'); }
                               finally { setUploadingBg(false); }
                             }}
@@ -279,7 +279,7 @@ export default function SettingsPage() {
                               try {
                                 await api.delete('/branding/background');
                                 toast.success('Background reset to default');
-                                window.location.reload();
+                                await refreshBranding();
                               } catch { toast.error('Failed to reset'); }
                             }}
                             className="text-xs text-red-400 hover:text-red-300 flex items-center gap-1"

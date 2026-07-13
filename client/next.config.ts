@@ -3,6 +3,9 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['localhost', '127.0.0.1', '10.20.181.119', '*.ngrok-free.dev', '*.ngrok.io'],
   async rewrites() {
+    // When running the unified single server, the API, uploads and websocket
+    // are served by the same process on the same origin, so no proxy is needed.
+    if (process.env.UNIFIED_SERVER === 'true') return [];
     return [
       { source: '/api/:path*', destination: 'http://localhost:5000/api/:path*' },
       { source: '/ws', destination: 'http://localhost:5000/ws' },
