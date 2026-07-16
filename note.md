@@ -59,3 +59,30 @@
 * `/chat`
 * `/leaderboard`
 * `/settings`
+
+## 🔐 Admin Access (Supabase)
+Project ref: `cvkkelnfttrpiqqzhhfq`
+Dashboard: https://supabase.com/dashboard/project/cvkkelnfttrpiqqzhhfq
+
+### How to get admin access
+1. **Log in as the admin user** (created in Supabase Auth):
+   - Email: `admin@comeback.ai`
+   - Password: `ComebackAdmin#2026`  (TEMPORARY — change it in the dashboard)
+   - The profile has `is_admin = true`, so RLS admin-override policies let this
+     user read/write every table from the client.
+2. **Change the password**: Supabase Dashboard → Authentication → Users →
+   `admin@comeback.ai` → "Reset password" / "Update".
+3. **Server-side (backend) admin**: the Node server uses the `service_role` key
+   (`SUPABASE_SERVICE_ROLE_KEY` in `server/.env`), which bypasses RLS entirely.
+   Paste the real key from Dashboard → Project Settings → API to enable it.
+4. **Database Studio**: Dashboard → Table Editor
+   (https://supabase.com/dashboard/project/cvkkelnfttrpiqqzhhfq/editor)
+
+### Admin model notes
+- `public.profiles.is_admin` column + `public.is_admin()` helper drive access.
+- Admin-override `ALL` RLS policies exist on: profiles, goals, tasks, groups,
+  messages, conversations.
+- `groups`/`messages` are NOT world-readable — only members/participants or an
+  admin can read them.
+- Migrations live in `supabase/migrations/*.sql` (run `supabase db reset` locally
+  to reproduce the admin setup).

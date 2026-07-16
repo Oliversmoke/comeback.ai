@@ -1,4 +1,9 @@
 import mongoose from 'mongoose';
+import dotenv from 'dotenv';
+import { fileURLToPath } from 'url';
+import { dirname, resolve } from 'path';
+
+dotenv.config({ path: resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '.env') });
 
 let isConnected = false;
 
@@ -13,7 +18,14 @@ const tryConnect = async (uri) => {
 const connectDB = async () => {
   if (isConnected) return;
 
-  let uri = process.env.MONGODB_URI;
+  const uri = process.env.MONGODB_URI;
+
+  // Supabase-backed deployments can run without MongoDB. Skip gracefully when
+  // no URI is provided instead of falling back to an in-memory server.
+  if (!uri) {
+    console.log('MONGODB_URI not set — skipping MongoDB (Supabase-only mode).');
+    return null;
+  }
 
   try {
     const conn = await tryConnect(uri);

@@ -10,7 +10,11 @@
     "unified:build": "npm run build:backend --prefix server && NEXT_PUBLIC_API_URL= NEXT_PUBLIC_SOCKET_URL= npm run build --prefix client && npm run unified:start --prefix client",
     "desktop": "npm run desktop --prefix client",
     "mobile:build": "npm run mobile:build --prefix client",
-    "install:all": "npm install --prefix server && npm install --prefix client"
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:reset": "supabase db reset",
+    "supabase:status": "supabase status"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"

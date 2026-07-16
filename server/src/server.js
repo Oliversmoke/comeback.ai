@@ -33,6 +33,7 @@ import analyticsRoutes from './routes/analytics.js';
 import achievementRoutes from './routes/achievements.js';
 import brandingRoutes from './routes/branding.js';
 import psychologyRoutes from './routes/psychology.js';
+import supabaseRoutes from './routes/supabase.js';
 import { startBackupSchedule } from './services/backupService.js';
 
 const buildApp = ({ unified = false } = {}) => {
@@ -121,6 +122,7 @@ app.use('/api/analytics', analyticsRoutes);
 app.use('/api/achievements', achievementRoutes);
 app.use('/api/branding', brandingRoutes);
 app.use('/api/psychology', psychologyRoutes);
+app.use('/api/supabase', supabaseRoutes);
 
 // 404 handler (standalone mode only). In unified mode the Next.js request
 // handler takes over for unmatched (non-API) routes, so we defer instead.
@@ -143,7 +145,7 @@ let server;
 const PORT = process.env.PORT || 5000;
 
 const validateEnv = () => {
-  const required = ['MONGODB_URI', 'JWT_SECRET'];
+  const required = ['JWT_SECRET'];
   const missing = required.filter((key) => !process.env[key]);
   if (missing.length > 0) {
     console.error(`Missing required environment variables: ${missing.join(', ')}`);
