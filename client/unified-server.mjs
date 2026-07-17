@@ -16,10 +16,22 @@ process.env.UNIFIED_SERVER = 'true';
 process.env.NEXT_PUBLIC_API_URL = '';
 process.env.NEXT_PUBLIC_SOCKET_URL = '';
 
+// Load the backend's environment file BEFORE importing the backend bundle.
+// The bundled backend resolves its own dotenv relative to the bundle's
+// location, which can point at the wrong directory, so load it explicitly
+// here from the known path (client/../server/.env).
+import { dirname as __dirname2, resolve as __resolve } from 'path';
+import { fileURLToPath as __fileURLToPath } from 'url';
+import { createRequire as __createRequire } from 'module';
+const __unifiedDir = __dirname2(__fileURLToPath(import.meta.url));
+const __require = __createRequire(import.meta.url);
+// dotenv lives in the server package; load it from there.
+const dotenv = __require(__resolve(__unifiedDir, '..', 'server', 'node_modules', 'dotenv'));
+dotenv.config({ path: __resolve(__unifiedDir, '..', 'server', '.env') });
+
 import next from 'next';
 import http from 'http';
 import path from 'path';
-import { fileURLToPath } from 'url';
 // Use the single bundled backend file when it exists; otherwise fall back to the
 // modular source so development works without a rebuild.
 let backend;
@@ -30,7 +42,7 @@ try {
 }
 const { createApp, initializeServices, errorHandler } = backend;
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __dirname = __unifiedDir;
 const dev = process.env.NODE_ENV !== 'production';
 const port = parseInt(process.env.PORT || '3000', 10);
 
